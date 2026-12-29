@@ -1,0 +1,357 @@
+{
+ "params": {
+  "max_depth": 4,
+  "learning_rate": 0.03,
+  "subsample": 0.6,
+  "colsample_bytree": 0.6,
+  "min_child_weight": 100,
+  "reg_lambda": 3.0,
+  "reg_alpha": 0.0,
+  "gamma": 0.5
+ },
+ "features": [
+  "age_diff",
+  "rel_off_vs_rel_def",
+  "est_fight_night_lbs_diff",
+  "elo_diff",
+  "listed_lbs_diff",
+  "td_def_diff",
+  "kd_taken_per15_diff",
+  "rel_defense_diff",
+  "td_per15_diff",
+  "damage_taken_diff",
+  "str_def_diff",
+  "str_off_vs_def",
+  "avg_opp_elo_diff",
+  "subs_vs_subdefence",
+  "perf_bonus_rate_diff",
+  "sapm_diff",
+  "elo_grp_diff",
+  "late_finish_rate_diff",
+  "win_streak_diff",
+  "div_move_a",
+  "layoff_days_diff",
+  "r1_finish_rate_diff",
+  "reach_diff",
+  "elo_trend_diff",
+  "fotn_rate_diff",
+  "age_max",
+  "n_ufc_diff",
+  "divmove_x_power",
+  "elo_peak_diff",
+  "sub_att_per15_sum",
+  "divmove_x_size",
+  "elo_str_diff",
+  "dec_rate_diff",
+  "cardio_ratio_sum",
+  "str_acc_diff",
+  "elo_trend_grp_diff",
+  "div_exp_diff",
+  "str_def_sum",
+  "avg_fight_mins_diff",
+  "pace_mismatch",
+  "avg_fight_mins_sum",
+  "ground_share_diff",
+  "ko_loss_rate_diff",
+  "frame_index_sum",
+  "ctrl_conceded_pct_diff",
+  "r1_finish_rate_sum",
+  "sub_att_per15_diff",
+  "grappler_vs_striker",
+  "five_rounders_diff",
+  "dec_rate_sum",
+  "td_absorbed_per15_diff",
+  "damage_taken_sum",
+  "power_vs_chin",
+  "win_pct_l5_diff",
+  "kd_taken_per15_sum"
+ ],
+ "walkforward": [
+  {
+   "model": "coin_flip",
+   "n": 12906,
+   "log_loss": 0.6931471805599452,
+   "brier": 0.25,
+   "auc": 0.5,
+   "accuracy": 0.5,
+   "ece": 0.0,
+   "bss_vs_elo": -0.029194990180565927,
+   "lls_vs_elo": -0.021131994539512755
+  },
+  {
+   "model": "elo_formula",
+   "n": 12906,
+   "log_loss": 0.6788027250801452,
+   "brier": 0.24290829472084685,
+   "auc": 0.6018107807580707,
+   "accuracy": 0.5763210909654425,
+   "ece": 0.027834264699140198,
+   "bss_vs_elo": 0.0,
+   "lls_vs_elo": 0.0
+  },
+  {
+   "model": "FINAL_stack",
+   "n": 12906,
+   "log_loss": 0.6487029192765194,
+   "brier": 0.2286556068957586,
+   "auc": 0.6669413705063174,
+   "accuracy": 0.6181620951495429,
+   "ece": 0.01581992046155536,
+   "bss_vs_elo": 0.05867517962475355,
+   "lls_vs_elo": 0.04434249405830237
+  }
+ ],
+ "holdout": [
+  {
+   "model": "coin_flip",
+   "n": 2304,
+   "log_loss": 0.6931471805599453,
+   "brier": 0.25,
+   "auc": 0.5,
+   "accuracy": 0.5,
+   "ece": 0.0,
+   "bss_vs_elo": -0.044329952687265806
+  },
+  {
+   "model": "elo_formula",
+   "n": 2304,
+   "log_loss": 0.6716930940969263,
+   "brier": 0.23938794377840159,
+   "auc": 0.636289996865355,
+   "accuracy": 0.6102430555555556,
+   "ece": 0.059388315781979104,
+   "bss_vs_elo": 0.0
+  },
+  {
+   "model": "FINAL_stack",
+   "n": 2304,
+   "log_loss": 0.6294909002170004,
+   "brier": 0.2196424650733096,
+   "auc": 0.6999903549382717,
+   "accuracy": 0.6354166666666666,
+   "ece": 0.023513965237453652,
+   "bss_vs_elo": 0.0824831793675046
+  }
+ ],
+ "eval_note": "Every fight is scored in both corner orderings. The archive's first-listed fighter wins 56.8% of the time and the model is corner-blind, so scoring one way only reports the dataset's corner bias as model error (ECE 0.0436 vs 0.0075 for identical predictions).",
+ "market": [
+  {
+   "model": "market",
+   "n": 9872,
+   "log_loss": 0.6089511918345246,
+   "brier": 0.21086752417649318,
+   "auc": 0.7273113888567835,
+   "accuracy": 0.6602512155591572,
+   "ece": 0.01763852837644583
+  },
+  {
+   "model": "model",
+   "n": 9872,
+   "log_loss": 0.6468400822062712,
+   "brier": 0.2278644482374614,
+   "auc": 0.6689309137511198,
+   "accuracy": 0.618517017828201,
+   "ece": 0.013210110231408457
+  },
+  {
+   "model": "always_favourite",
+   "n": 9872,
+   "log_loss": 1.3424439228628031,
+   "brier": 0.326558833063209,
+   "auc": 0.6602512155591572,
+   "accuracy": 0.6602512155591572,
+   "ece": 0.008363047001620827
+  }
+ ],
+ "betting_roi": [
+  {
+   "strategy": "every +EV bet",
+   "bets": 4363,
+   "win_rate": 0.39903735961494385,
+   "roi_pct": -5.249915164406053,
+   "ci_lo": -9.022939543528,
+   "ci_hi": -1.2969061957302388,
+   "p_lose": 0.997,
+   "avg_odds": 128.36557414622965,
+   "total_pnl": -229.05379862303607,
+   "staked": 4363.0
+  },
+  {
+   "strategy": "+EV dogs longer than +250",
+   "bets": 980,
+   "win_rate": 0.17142857142857143,
+   "roi_pct": -22.22244897959183,
+   "ci_lo": -33.43387755102041,
+   "ci_hi": -11.421198979591837,
+   "p_lose": 1.0,
+   "avg_odds": 398.2418367346939,
+   "total_pnl": -217.77999999999997,
+   "staked": 980.0
+  },
+  {
+   "strategy": "+EV, price -350 to +250",
+   "bets": 3327,
+   "win_rate": 0.45897204688908927,
+   "roi_pct": -0.32900429253646646,
+   "ci_lo": -4.181530962481815,
+   "ci_hi": 3.452239808199495,
+   "p_lose": 0.5766666666666667,
+   "avg_odds": 59.25398256687706,
+   "total_pnl": -10.94597281268824,
+   "staked": 3327.0
+  },
+  {
+   "strategy": "+EV, price -350 to +250, 1/4 Kelly",
+   "bets": 3327,
+   "win_rate": 0.45897204688908927,
+   "roi_pct": 0.6151887150456026,
+   "ci_lo": -3.7788341112785737,
+   "ci_hi": 5.0527202267089235,
+   "p_lose": 0.4046666666666667,
+   "avg_odds": 59.25398256687706,
+   "total_pnl": 0.700913463342737,
+   "staked": 113.93470754592431
+  },
+  {
+   "strategy": "always back the favourite",
+   "bets": 5022,
+   "win_rate": 0.6575069693349264,
+   "roi_pct": -3.2446666902258556,
+   "ci_lo": -5.197758792546227,
+   "ci_hi": -1.2509983130907625,
+   "p_lose": 0.999,
+   "avg_odds": -260.93667861409796,
+   "total_pnl": -162.94716118314247,
+   "staked": 5022.0
+  }
+ ],
+ "price_bands": [
+  {
+   "band": "-300 or shorter",
+   "bets": 1281,
+   "model_says": 0.6559,
+   "market_says": 0.7841,
+   "actually_won": 0.8259,
+   "error_pts": -17.0
+  },
+  {
+   "band": "-300 to -150",
+   "bets": 2427,
+   "model_says": 0.5724,
+   "market_says": 0.6419,
+   "actually_won": 0.6378,
+   "error_pts": -6.5
+  },
+  {
+   "band": "-150 to +150",
+   "bets": 3262,
+   "model_says": 0.4876,
+   "market_says": 0.4767,
+   "actually_won": 0.4816,
+   "error_pts": 0.6
+  },
+  {
+   "band": "+150 to +250",
+   "bets": 1746,
+   "model_says": 0.4131,
+   "market_says": 0.3303,
+   "actually_won": 0.323,
+   "error_pts": 9.0
+  },
+  {
+   "band": "+250 to +400",
+   "bets": 778,
+   "model_says": 0.3591,
+   "market_says": 0.2358,
+   "actually_won": 0.2031,
+   "error_pts": 15.6
+  },
+  {
+   "band": "+400 or longer",
+   "bets": 378,
+   "model_says": 0.3048,
+   "market_says": 0.1546,
+   "actually_won": 0.0979,
+   "error_pts": 20.7
+  }
+ ],
+ "by_year": [
+  {
+   "year": 2015,
+   "n": 464,
+   "log_loss": 0.6605,
+   "accuracy": 0.6034
+  },
+  {
+   "year": 2016,
+   "n": 483,
+   "log_loss": 0.6498,
+   "accuracy": 0.6253
+  },
+  {
+   "year": 2017,
+   "n": 485,
+   "log_loss": 0.6561,
+   "accuracy": 0.6165
+  },
+  {
+   "year": 2018,
+   "n": 522,
+   "log_loss": 0.6394,
+   "accuracy": 0.6034
+  },
+  {
+   "year": 2019,
+   "n": 553,
+   "log_loss": 0.6796,
+   "accuracy": 0.5443
+  },
+  {
+   "year": 2020,
+   "n": 492,
+   "log_loss": 0.6617,
+   "accuracy": 0.6382
+  },
+  {
+   "year": 2021,
+   "n": 546,
+   "log_loss": 0.6619,
+   "accuracy": 0.5971
+  },
+  {
+   "year": 2022,
+   "n": 582,
+   "log_loss": 0.6512,
+   "accuracy": 0.61
+  },
+  {
+   "year": 2023,
+   "n": 581,
+   "log_loss": 0.644,
+   "accuracy": 0.6231
+  },
+  {
+   "year": 2024,
+   "n": 593,
+   "log_loss": 0.6263,
+   "accuracy": 0.6779
+  },
+  {
+   "year": 2025,
+   "n": 594,
+   "log_loss": 0.6284,
+   "accuracy": 0.6246
+  },
+  {
+   "year": 2026,
+   "n": 558,
+   "log_loss": 0.6328,
+   "accuracy": 0.6487
+  }
+ ],
+ "version": "2.6.0",
+ "trained_at": "2026-12-29T05:56:45.747145+00:00",
+ "n_candidates": 136,
+ "fit_through": "2026-12-12",
+ "n_fit": 8714
+}

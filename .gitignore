@@ -1,0 +1,34 @@
+# dependencies and build output
+node_modules/
+.next/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo
+
+# data: not ours to redistribute, see "Retraining" in the README
+/data/
+/api/data/
+# per-fight files derived from that data; the API does not read them
+/api/reports/odds.csv
+/api/reports/walkforward.csv
+/api/reports/duration_walkforward.csv
+# only retraining uses it, and pickles run code when loaded
+*.pkl
+
+# secrets
+.env*
+!.env.example
+*.pem
+*.key
+
+# local tooling, editors, OS
+*.log
+.claude/
+graphify-out/
+.vercel/
+.idea/
+.vscode/
+.DS_Store

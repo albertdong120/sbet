@@ -1,0 +1,9 @@
+# Serving only. Model loads from xgb.json + linear.json (version-independent),
+# and SHAP comes from XGBoost's built-in TreeSHAP, so neither scikit-learn nor
+# the shap package is needed here.
+fastapi==0.170.1
+uvicorn[standard]==0.58.0
+pydantic>=2.9,<3
+numpy>=1.26
+pandas>=2.1
+xgboost>=2.0

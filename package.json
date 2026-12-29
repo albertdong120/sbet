@@ -1,0 +1,14 @@
+{
+  "name": "sbet",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "UFC fight prediction model and web app.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "setup": "node scripts/dev.mjs --setup-only",
+    "build": "npm --prefix web run build",
+    "clean": "node scripts/dev.mjs --print-clean"
+  },
+  "engines": { "node": ">=20" }
+}
