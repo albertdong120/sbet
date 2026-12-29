@@ -1,6 +1,6 @@
 # Retraining only (pipeline/refresh.py). Serving needs api/requirements.txt.
-numpy>=1.26
-pandas>=2.1
-scikit-learn>=1.4
-xgboost>=2.0
-shap>=0.44
+numpy>=2.5.5
+pandas>=3.1.2
+scikit-learn>=1.10.0
+xgboost>=3.5.0
+shap>=0.54.1
